@@ -1,0 +1,923 @@
+{
+  "_descripcion": "Vocabulario canónico de la tienda deportiva (catálogo real, nov 2026). Cada valor canónico (el que devuelve el modelo) tiene 'bd': los valores reales a los que se traduce (slugs de categories, brands y colors; valores de products.gender) y 'sinonimos' para el normalizador. Las categorías listadas en 'bd' incluyen sus subcategorías. Un valor que no está aquí (marca que no vendes, deporte sin productos) va a 'texto_libre'.",
+  "version": 2,
+  "categorias": {
+    "ropa": {
+      "bd": [
+        "hombre-ropa",
+        "mujer-ropa",
+        "ninos-ropa",
+        "equipamiento-ciclismo-ropa"
+      ],
+      "sinonimos": [
+        "prendas",
+        "vestuario",
+        "ropa deportiva"
+      ]
+    },
+    "calzado": {
+      "bd": [
+        "hombre-calzado",
+        "mujer-calzado",
+        "ninos-calzado"
+      ],
+      "sinonimos": [
+        "zapatos",
+        "calzado deportivo"
+      ]
+    },
+    "accesorio": {
+      "bd": [
+        "accesorios"
+      ],
+      "sinonimos": [
+        "accesorios"
+      ]
+    },
+    "equipamiento": {
+      "bd": [
+        "equipamiento"
+      ],
+      "sinonimos": [
+        "implementos",
+        "equipos"
+      ]
+    },
+    "camiseta": {
+      "bd": [
+        "hombre-ropa-camisetas",
+        "mujer-ropa-camisetas",
+        "ninos-ropa-camisetas"
+      ],
+      "sinonimos": [
+        "playera",
+        "t-shirt",
+        "remera",
+        "polo",
+        "esqueleto",
+        "jersey",
+        "camisa deportiva"
+      ]
+    },
+    "buzo": {
+      "bd": [
+        "hombre-ropa-buzos",
+        "mujer-ropa-buzos"
+      ],
+      "sinonimos": [
+        "hoodie",
+        "saco",
+        "sueter",
+        "sweater",
+        "buso"
+      ]
+    },
+    "chaqueta": {
+      "bd": [
+        "hombre-ropa-chaquetas",
+        "mujer-ropa-chaquetas",
+        "ninos-ropa-chaquetas"
+      ],
+      "sinonimos": [
+        "chamarra",
+        "rompevientos",
+        "cortavientos",
+        "campera"
+      ]
+    },
+    "sudadera": {
+      "bd": [
+        "hombre-ropa-sudaderas",
+        "mujer-ropa-sudaderas",
+        "ninos-ropa-sudaderas"
+      ],
+      "sinonimos": [
+        "pants",
+        "jogger",
+        "pantalon de sudadera",
+        "pantalon deportivo"
+      ]
+    },
+    "pantaloneta": {
+      "bd": [
+        "hombre-ropa-shorts",
+        "mujer-ropa-shorts",
+        "ninos-ropa-shorts"
+      ],
+      "sinonimos": [
+        "short",
+        "shorts",
+        "bermuda",
+        "pantalon corto"
+      ]
+    },
+    "leggings": {
+      "bd": [
+        "mujer-ropa-leggings",
+        "hombre-ropa-licras"
+      ],
+      "sinonimos": [
+        "licra",
+        "lycra",
+        "leguins",
+        "mallas",
+        "calzas",
+        "licra de compresion"
+      ]
+    },
+    "top deportivo": {
+      "bd": [
+        "mujer-ropa-tops"
+      ],
+      "sinonimos": [
+        "top",
+        "bra deportivo",
+        "brasier deportivo"
+      ]
+    },
+    "conjunto": {
+      "bd": [
+        "ninos-ropa-conjuntos"
+      ],
+      "sinonimos": [
+        "conjunto deportivo",
+        "sudadera completa",
+        "kit de sudadera"
+      ]
+    },
+    "tenis": {
+      "bd": [
+        "hombre-calzado-lifestyle",
+        "hombre-calzado-running",
+        "mujer-calzado-lifestyle",
+        "mujer-calzado-running",
+        "ninos-calzado-lifestyle",
+        "ninos-calzado-running",
+        "hombre-calzado-training",
+        "mujer-calzado-training",
+        "hombre-calzado-baloncesto"
+      ],
+      "sinonimos": [
+        "zapatillas",
+        "zapatillas deportivas",
+        "sneakers",
+        "zapatos deportivos",
+        "running shoes",
+        "tennis"
+      ]
+    },
+    "guayo": {
+      "bd": [
+        "hombre-calzado-futbol-guayos",
+        "mujer-calzado-futbol-guayos",
+        "ninos-calzado-futbol-guayos"
+      ],
+      "sinonimos": [
+        "botines",
+        "botines de futbol",
+        "tacos",
+        "chuteadores",
+        "zapatos de futbol",
+        "guayos fg"
+      ]
+    },
+    "zapatilla de microfutbol": {
+      "bd": [
+        "hombre-calzado-futbol-microfutbol",
+        "mujer-calzado-futbol-microfutbol",
+        "ninos-calzado-futbol-microfutbol"
+      ],
+      "sinonimos": [
+        "tenis de micro",
+        "zapatillas de micro",
+        "tenis para micro",
+        "zapatillas de futsal",
+        "tenis de futbol sala",
+        "zapatillas ic"
+      ]
+    },
+    "zapatilla de sintetica": {
+      "bd": [
+        "hombre-calzado-futbol-sintetica",
+        "mujer-calzado-futbol-sintetica",
+        "ninos-calzado-futbol-sintetica"
+      ],
+      "sinonimos": [
+        "tenis para sintetica",
+        "zapatillas para sintetica",
+        "zapatillas para cancha sintetica",
+        "turf",
+        "zapatillas tt"
+      ]
+    },
+    "sandalia": {
+      "bd": [
+        "hombre-calzado-sandalias",
+        "mujer-calzado-sandalias",
+        "ninos-calzado-sandalias"
+      ],
+      "sinonimos": [
+        "chanclas",
+        "chancletas",
+        "flip flops",
+        "slides"
+      ]
+    },
+    "medias": {
+      "bd": [
+        "accesorios-medias"
+      ],
+      "sinonimos": [
+        "calcetines",
+        "calcetas"
+      ]
+    },
+    "gorra": {
+      "bd": [
+        "accesorios-gorras"
+      ],
+      "sinonimos": [
+        "cachucha",
+        "visera",
+        "cap"
+      ]
+    },
+    "morral": {
+      "bd": [
+        "accesorios-morrales"
+      ],
+      "sinonimos": [
+        "mochila",
+        "maleta",
+        "backpack",
+        "maletin",
+        "bolso deportivo",
+        "maleta de viaje"
+      ]
+    },
+    "termo": {
+      "bd": [
+        "accesorios-termos"
+      ],
+      "sinonimos": [
+        "botella",
+        "botella de agua",
+        "tomatodo",
+        "caramañola"
+      ]
+    },
+    "munequera": {
+      "bd": [
+        "accesorios-bandas"
+      ],
+      "sinonimos": [
+        "muñequera",
+        "banda para el sudor",
+        "balaca",
+        "cintillo"
+      ]
+    },
+    "balon": {
+      "bd": [
+        "equipamiento-balones"
+      ],
+      "sinonimos": [
+        "pelota",
+        "bola"
+      ]
+    },
+    "arco": {
+      "bd": [
+        "equipamiento-futbol-arcos"
+      ],
+      "sinonimos": [
+        "porteria",
+        "arquito"
+      ]
+    },
+    "cono": {
+      "bd": [
+        "equipamiento-futbol-arcos"
+      ],
+      "sinonimos": [
+        "conos",
+        "platillos de entrenamiento"
+      ]
+    },
+    "espinillera": {
+      "bd": [
+        "equipamiento-futbol-espinilleras"
+      ],
+      "sinonimos": [
+        "canillera",
+        "canilleras",
+        "protector de canilla"
+      ]
+    },
+    "guantes de portero": {
+      "bd": [
+        "equipamiento-futbol-guantes"
+      ],
+      "sinonimos": [
+        "guantes de arquero",
+        "guantes de golero"
+      ]
+    },
+    "guantes de gimnasio": {
+      "bd": [
+        "equipamiento-gimnasio-guantes"
+      ],
+      "sinonimos": [
+        "guantes para pesas",
+        "guantes de gym"
+      ]
+    },
+    "banda elastica": {
+      "bd": [
+        "equipamiento-gimnasio-bandas"
+      ],
+      "sinonimos": [
+        "banda de resistencia",
+        "liga de resistencia",
+        "mini band"
+      ]
+    },
+    "mancuerna": {
+      "bd": [
+        "equipamiento-gimnasio-pesas"
+      ],
+      "sinonimos": [
+        "pesa",
+        "pesas",
+        "discos"
+      ]
+    },
+    "colchoneta": {
+      "bd": [
+        "equipamiento-gimnasio-yoga"
+      ],
+      "sinonimos": [
+        "mat",
+        "mat de yoga",
+        "tapete de yoga",
+        "esterilla"
+      ]
+    },
+    "casco": {
+      "bd": [
+        "equipamiento-ciclismo-cascos"
+      ],
+      "sinonimos": []
+    },
+    "accesorio de ciclismo": {
+      "bd": [
+        "equipamiento-ciclismo-accesorios"
+      ],
+      "sinonimos": [
+        "neumatico",
+        "camara de bicicleta",
+        "luces de bicicleta",
+        "inflador"
+      ]
+    },
+    "gafas de natacion": {
+      "bd": [
+        "equipamiento-natacion-gafas"
+      ],
+      "sinonimos": [
+        "lentes de natacion",
+        "goggles"
+      ]
+    },
+    "gorro de natacion": {
+      "bd": [
+        "equipamiento-natacion-gorros"
+      ],
+      "sinonimos": [
+        "gorro de piscina"
+      ]
+    },
+    "vestido de bano": {
+      "bd": [
+        "equipamiento-natacion-vestidos"
+      ],
+      "sinonimos": [
+        "traje de baño",
+        "bañador",
+        "malla de baño"
+      ]
+    },
+    "raqueta": {
+      "bd": [
+        "equipamiento-raquetas"
+      ],
+      "sinonimos": [
+        "raqueta de padel",
+        "pala de padel"
+      ]
+    }
+  },
+  "marcas": {
+    "adidas": {
+      "bd": [
+        "adidas"
+      ],
+      "sinonimos": []
+    },
+    "new balance": {
+      "bd": [
+        "new-balance"
+      ],
+      "sinonimos": [
+        "nb"
+      ]
+    },
+    "nike": {
+      "bd": [
+        "nike"
+      ],
+      "sinonimos": []
+    },
+    "puma": {
+      "bd": [
+        "puma"
+      ],
+      "sinonimos": []
+    },
+    "reebok": {
+      "bd": [
+        "reebok"
+      ],
+      "sinonimos": []
+    },
+    "under armour": {
+      "bd": [
+        "under-armour"
+      ],
+      "sinonimos": [
+        "ua",
+        "under armor"
+      ]
+    }
+  },
+  "colores": {
+    "negro": {
+      "bd": [
+        "negro"
+      ],
+      "sinonimos": []
+    },
+    "blanco": {
+      "bd": [
+        "blanco",
+        "blanco-marfil"
+      ],
+      "sinonimos": []
+    },
+    "gris": {
+      "bd": [
+        "gris-carbon",
+        "gris-plata"
+      ],
+      "sinonimos": [
+        "plateado"
+      ]
+    },
+    "rojo": {
+      "bd": [
+        "rojo",
+        "rojo-carmesi",
+        "rojo-ladrillo"
+      ],
+      "sinonimos": [
+        "vinotinto",
+        "rojizo"
+      ]
+    },
+    "azul": {
+      "bd": [
+        "azul",
+        "azul-cielo",
+        "azul-marino",
+        "azul-rey",
+        "cian"
+      ],
+      "sinonimos": []
+    },
+    "verde": {
+      "bd": [
+        "verde",
+        "verde-bosque",
+        "verde-lima",
+        "verde-oliva"
+      ],
+      "sinonimos": []
+    },
+    "amarillo": {
+      "bd": [
+        "amarillo",
+        "amarillo-mostaza"
+      ],
+      "sinonimos": []
+    },
+    "naranja": {
+      "bd": [
+        "naranja-oscuro",
+        "coral"
+      ],
+      "sinonimos": [
+        "anaranjado"
+      ]
+    },
+    "rosado": {
+      "bd": [
+        "rosado-claro",
+        "fucsia",
+        "salmon"
+      ],
+      "sinonimos": [
+        "rosa"
+      ]
+    },
+    "beige": {
+      "bd": [
+        "beige"
+      ],
+      "sinonimos": [
+        "crema",
+        "hueso"
+      ]
+    },
+    "marron": {
+      "bd": [
+        "marron"
+      ],
+      "sinonimos": [
+        "cafe",
+        "chocolate"
+      ]
+    },
+    "dorado": {
+      "bd": [
+        "oro"
+      ],
+      "sinonimos": [
+        "oro"
+      ]
+    },
+    "azul marino": {
+      "bd": [
+        "azul-marino"
+      ],
+      "sinonimos": [
+        "navy",
+        "azul oscuro"
+      ]
+    },
+    "azul cielo": {
+      "bd": [
+        "azul-cielo"
+      ],
+      "sinonimos": [
+        "celeste",
+        "azul claro"
+      ]
+    },
+    "azul rey": {
+      "bd": [
+        "azul-rey"
+      ],
+      "sinonimos": []
+    },
+    "cian": {
+      "bd": [
+        "cian"
+      ],
+      "sinonimos": [
+        "turquesa",
+        "aguamarina"
+      ]
+    },
+    "rojo carmesi": {
+      "bd": [
+        "rojo-carmesi"
+      ],
+      "sinonimos": [
+        "carmesi"
+      ]
+    },
+    "rojo ladrillo": {
+      "bd": [
+        "rojo-ladrillo"
+      ],
+      "sinonimos": [
+        "ladrillo",
+        "terracota"
+      ]
+    },
+    "verde lima": {
+      "bd": [
+        "verde-lima"
+      ],
+      "sinonimos": [
+        "verde limon",
+        "verde fluorescente"
+      ]
+    },
+    "verde oliva": {
+      "bd": [
+        "verde-oliva"
+      ],
+      "sinonimos": [
+        "oliva",
+        "verde militar"
+      ]
+    },
+    "verde bosque": {
+      "bd": [
+        "verde-bosque"
+      ],
+      "sinonimos": [
+        "verde oscuro"
+      ]
+    },
+    "gris carbon": {
+      "bd": [
+        "gris-carbon"
+      ],
+      "sinonimos": [
+        "gris oscuro",
+        "carbon"
+      ]
+    },
+    "gris plata": {
+      "bd": [
+        "gris-plata"
+      ],
+      "sinonimos": [
+        "gris claro"
+      ]
+    },
+    "amarillo mostaza": {
+      "bd": [
+        "amarillo-mostaza"
+      ],
+      "sinonimos": [
+        "mostaza"
+      ]
+    },
+    "blanco marfil": {
+      "bd": [
+        "blanco-marfil"
+      ],
+      "sinonimos": [
+        "marfil",
+        "off white"
+      ]
+    },
+    "rosado claro": {
+      "bd": [
+        "rosado-claro"
+      ],
+      "sinonimos": [
+        "rosa claro",
+        "rosa palo"
+      ]
+    },
+    "fucsia": {
+      "bd": [
+        "fucsia"
+      ],
+      "sinonimos": []
+    },
+    "salmon": {
+      "bd": [
+        "salmon"
+      ],
+      "sinonimos": []
+    },
+    "coral": {
+      "bd": [
+        "coral"
+      ],
+      "sinonimos": []
+    }
+  },
+  "deportes": {
+    "futbol": {
+      "bd_categorias": [
+        "hombre-calzado-futbol",
+        "mujer-calzado-futbol",
+        "ninos-calzado-futbol",
+        "equipamiento-futbol"
+      ],
+      "palabras": [
+        "futbol",
+        "microfutbol",
+        "futsal"
+      ],
+      "sinonimos": [
+        "soccer",
+        "micro",
+        "microfutbol",
+        "futsal",
+        "futbol 5",
+        "futbol sala"
+      ]
+    },
+    "running": {
+      "bd_categorias": [
+        "hombre-calzado-running",
+        "mujer-calzado-running",
+        "ninos-calzado-running"
+      ],
+      "palabras": [
+        "running",
+        "correr"
+      ],
+      "sinonimos": [
+        "correr",
+        "trotar",
+        "maraton",
+        "atletismo"
+      ]
+    },
+    "baloncesto": {
+      "bd_categorias": [
+        "hombre-calzado-baloncesto"
+      ],
+      "palabras": [
+        "baloncesto"
+      ],
+      "sinonimos": [
+        "basket",
+        "basquet",
+        "basketball"
+      ]
+    },
+    "ciclismo": {
+      "bd_categorias": [
+        "equipamiento-ciclismo"
+      ],
+      "palabras": [
+        "ciclismo",
+        "bicicleta"
+      ],
+      "sinonimos": [
+        "bici",
+        "mtb",
+        "ruta"
+      ]
+    },
+    "natacion": {
+      "bd_categorias": [
+        "equipamiento-natacion"
+      ],
+      "palabras": [
+        "natacion",
+        "piscina"
+      ],
+      "sinonimos": [
+        "nadar"
+      ]
+    },
+    "gimnasio": {
+      "bd_categorias": [
+        "equipamiento-gimnasio",
+        "hombre-calzado-training",
+        "mujer-calzado-training"
+      ],
+      "palabras": [
+        "gimnasio",
+        "training",
+        "entrenamiento",
+        "crossfit"
+      ],
+      "sinonimos": [
+        "gym",
+        "training",
+        "crossfit",
+        "fitness",
+        "pesas"
+      ]
+    },
+    "yoga": {
+      "bd_categorias": [
+        "equipamiento-gimnasio-yoga"
+      ],
+      "palabras": [
+        "yoga",
+        "pilates"
+      ],
+      "sinonimos": [
+        "pilates"
+      ]
+    },
+    "padel": {
+      "bd_categorias": [
+        "equipamiento-raquetas"
+      ],
+      "palabras": [
+        "padel"
+      ],
+      "sinonimos": [
+        "pádel"
+      ]
+    },
+    "tenis": {
+      "bd_categorias": [
+        "equipamiento-raquetas"
+      ],
+      "palabras": [],
+      "sinonimos": [
+        "tenis de campo"
+      ]
+    }
+  },
+  "generos": {
+    "hombre": {
+      "bd": [
+        "HOMBRE",
+        "UNISEX"
+      ],
+      "sinonimos": [
+        "caballero",
+        "masculino",
+        "papa",
+        "esposo",
+        "novio"
+      ]
+    },
+    "mujer": {
+      "bd": [
+        "MUJER",
+        "UNISEX"
+      ],
+      "sinonimos": [
+        "dama",
+        "femenino",
+        "mama",
+        "esposa",
+        "novia"
+      ]
+    },
+    "infantil": {
+      "bd": [
+        "NINOS"
+      ],
+      "sinonimos": [
+        "niño",
+        "niña",
+        "hijo",
+        "hija",
+        "niños",
+        "kids",
+        "junior"
+      ]
+    },
+    "unisex": {
+      "bd": [
+        "UNISEX"
+      ],
+      "sinonimos": []
+    },
+    "_nota": "hombre y mujer incluyen UNISEX. 'unisex' explícito filtra solo UNISEX. 'infantil' no incluye UNISEX (los unisex son de adulto)."
+  },
+  "tallas": {
+    "ropa": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "XXXL"
+    ],
+    "calzado_o_pantalon": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "unica": [
+      "UNICA"
+    ],
+    "_equivalencias_bd": {
+      "UNICA": "Única"
+    },
+    "_nota": "Los valores 26-34 existen como talla de calzado infantil y de pantalón (sizes.size_type); el filtro por talla los cubre a ambos."
+  }
+}

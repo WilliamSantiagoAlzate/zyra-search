@@ -1,0 +1,132 @@
+# =====================================================================
+# mapeo_tienda.yaml — Tienda deportiva (esquema real, nov 2026)
+# Traduce el contrato (filtros.schema.json) a las tablas de esta tienda.
+# Junto con vocabulario_canonico.json es lo único que cambia entre clientes.
+# La forma del SQL resultante está en consulta_referencia.sql.
+# =====================================================================
+version: 2
+motor: postgresql
+
+conexion:
+  url_env: NLQ_DB_URL              # jdbc:postgresql://localhost:5432/<tu_base>
+  usuario_env: NLQ_DB_USER         # nlq_reader (ver crear_rol_lectura.sql)
+  password_env: NLQ_DB_PASSWORD
+  timeout_ms: 3000
+
+# Únicas tablas que el servicio puede tocar (y las únicas con GRANT al rol).
+tablas_permitidas: [products, product_variants, product_images, categories, brands, colors, sizes]
+
+producto:
+  tabla: products
+  alias: p
+  id: p.id
+  # Siempre se aplican, venga lo que venga en el JSON
+  condicion_base:
+    - "p.status = 'ACTIVE'"
+    - "p.published_at IS NOT NULL AND p.published_at <= now()"
+    - "EXISTS (SELECT 1 FROM product_variants va WHERE va.product_id = p.id AND va.is_active)"
+  joins_base:
+    - "JOIN brands b ON b.id = p.brand_id AND b.is_active"
+    - "JOIN categories c ON c.id = p.category_id AND c.is_active"
+  # Lo que recibe el frontend (nada de costos, care_instructions ni search_vector)
+  campos_respuesta:
+    id: p.id
+    nombre: p.name
+    slug: p.slug
+    marca: b.name
+    categoria: c.name
+    genero: p.gender
+    precio: p.base_price
+    precio_antes: p.compare_at_price
+    precio_desde: "(SELECT MIN(COALESCE(v2.price_override, p.base_price)) FROM product_variants v2 WHERE v2.product_id = p.id AND v2.is_active)"
+    imagen: "(SELECT i.url FROM product_images i WHERE i.product_id = p.id ORDER BY i.is_primary DESC, i.sort_order LIMIT 1)"
+
+# Color, talla, precio y stock viven en la variante y se evalúan juntos
+# en UN SOLO EXISTS (misma variante). Ver consulta_referencia.sql.
+variante:
+  tabla: product_variants
+  alias: v
+  join: "v.product_id = p.id"
+  condicion_base: "v.is_active"
+  precio_efectivo: "COALESCE(v.price_override, p.base_price)"
+
+filtros:
+  categoria:
+    tipo: categoria_jerarquica     # slug + todas sus subcategorías (CTE recursivo por parent_id)
+    tabla: categories
+    columna_clave: slug            # valores 'bd' del vocabulario
+    columna_padre: parent_id
+    columna_producto: p.category_id
+    solo_activas: true
+
+  marca:
+    tipo: columna_relacionada
+    columna: b.slug
+
+  color:
+    tipo: variante
+    join: "JOIN colors co ON co.id = v.color_id"
+    columna: co.slug
+
+  talla:
+    tipo: variante
+    join: "JOIN sizes s ON s.id = v.size_id"
+    columna: s.label               # 'UNICA' -> 'Única' según tallas._equivalencias_bd
+
+  genero:
+    tipo: columna
+    columna: p.gender              # hombre -> HOMBRE+UNISEX, mujer -> MUJER+UNISEX, infantil -> NINOS
+
+  deporte:
+    tipo: categoria_o_texto        # no hay columna de deporte en products
+    # (categorías del deporte con subcategorías) OR (alguna palabra en el texto)
+    # usa 'bd_categorias' y 'palabras' de vocabulario_canonico.json
+    columnas_texto: [p.name, p.description]
+
+  texto_libre:
+    tipo: texto
+    columnas: [p.name, p.description, p.material]
+    modo: like_sin_tildes          # MVP: translate(lower(...)) LIKE '%palabra%' por cada palabra (AND)
+    # Fase siguiente: usar p.search_vector (full-text) cuando confirmemos cómo se llena
+    escapar_comodines: true        # el % y _ que escriba el usuario son texto, no comodines
+
+  precio_min:
+    tipo: variante
+    expresion: "COALESCE(v.price_override, p.base_price) >= :valor"
+  precio_max:
+    tipo: variante
+    expresion: "COALESCE(v.price_override, p.base_price) <= :valor"
+
+  solo_disponibles:
+    tipo: variante
+    expresion: "v.stock > 0"
+  mostrar_agotados: false
+
+  en_oferta:
+    tipo: expresion
+    expresion: "p.compare_at_price > p.base_price"
+
+  excluir:
+    categoria: "p.category_id NOT IN (<subárbol de los slugs>)"
+    marca: "NOT (b.slug = ANY(:valores))"
+    color: "NOT EXISTS (variante activa con ese color)"   # 'que no sean negros' = sin ninguna variante negra
+
+orden:
+  precio_asc:   "precio_desde ASC"
+  precio_desc:  "precio_desde DESC"
+  mas_nuevos:   "p.published_at DESC"
+  mas_vendidos: "p.is_featured DESC, p.published_at DESC"   # aproximación: no hay datos de ventas
+  defecto:      "p.is_featured DESC, p.published_at DESC"
+  desempate:    "p.id"                                       # orden estable entre páginas
+
+limites:
+  resultados_defecto: 20
+  resultados_max: 50
+
+# Si la búsqueda no encuentra nada, se reintenta quitando filtros en este orden
+# y la respuesta se marca con "aproximado": true y los filtros que se quitaron.
+relajacion: [deporte, texto_libre, color, talla]
+
+# Respuesta para intencion = fuera_de_alcance
+fuera_de_alcance:
+  mensaje: "Solo puedo ayudarte a buscar productos de la tienda. ¿Qué estás buscando?"
