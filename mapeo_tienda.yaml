@@ -5,6 +5,7 @@
 # La forma del SQL resultante está en consulta_referencia.sql.
 # =====================================================================
 version: 2
+contrato_version: 1
 motor: postgresql
 
 conexion:
